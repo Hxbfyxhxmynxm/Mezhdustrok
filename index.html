@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang=“ru”>
+<head>
+<meta charset=“UTF-8”>
+<meta name=“viewport” content=“width=device-width, initial-scale=1.0”>
+<title>Тёмная библиотека | Кто твой герой?</title>
+
+<style>
+@import url(‘https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap’);
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ color:#eee6d5;
+ font-family:Manrope,sans-serif;
+ background:
+ linear-gradient(#071020df,#071020f5),
+ url(‘https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1800’)
+ center/cover fixed;
+}
+
+header{
+ background:#09152a;
+ padding:20px 7%;
+ border-bottom:1px solid #b99a61;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+
+.logo{
+ color:#d8b978;
+ font:700 26px ‘Cormorant Garamond’;
+}
+
+nav a{
+ color:#eee6d5;
+ margin-left:20px;
+ text-decoration:none;
+ font-size:13px;
+}
+
+nav a:hover{color:#d8b978}
+
+.hero{
+ min-height:650px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ align-items:center;
+ gap:40px;
+ padding:70px 8%;
+}
+
+.hero h1{
+ font:700 75px/0.95 ‘Cormorant Garamond’;
+}
+
+.hero h1 span{color:#d8b978}
+
+.hero p{
+ color:#c3c9d3;
+ line-height:1.9;
+}
+
+.hero img{
+ width:100%;
+ height:470px;
+ object-fit:cover;
+ border:2px solid #b99a61;
+}
+
+button{
+ cursor:pointer;
+ padding:13px 23px;
+ background:#c7a568;
+ border:1px solid #c7a568;
+ color:#101a2c;
+ font-weight:bold;
+ transition:.2s;
+}
+
+button:hover{
+ background:#ead3a4;
+ transform:translateY(-2px);
+}
+
+section{padding:70px 8%}
+
+.heading{
+ text-align:center;
+ font:600 48px ‘Cormorant Garamond’;
+ color:#d8b978;
+ margin-bottom:35px;
+}
+
+.cards{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:22px;
+}
+
+.card{
+ background:#14213a;
+ border:1px solid #786746;
+ padding:25px;
+ text-align:center;
+}
+
+.card h3{
+ color:#d8b978;
+ font:600 29px ‘Cormorant Garamond’;
+}
+
+.card p{color:#c1c9d6;line-height:1.7}
+
+.card .symbol{font-size:40px}
+
+#quiz{
+ max-width:850px;
+ margin:auto;
+ background:#14213a;
+ padding:35px;
+ border:1px solid #b99a61;
+}
+
+#question{
+ font:600 32px ‘Cormorant Garamond’;
+ margin-bottom:25px;
+}
+
+.answer{
+ display:block;
+ width:100%;
+ text-align:left;
+ margin:10px 0;
+ background:#1e304d;
+ color:white;
+ border:1px solid #65748b;
+}
+
+.answer.selected{
+ background:#685638;
+ border-color:#e1bd78;
+}
+
+#result{
+ max-width:1000px;
+ margin:35px auto;
+ background:#14213a;
+ padding:30px;
+ border:1px solid #c7a568;
+}
+
+#result h2{
+ font:600 42px ‘Cormorant Garamond’;
+ color:#d8b978;
+}
+
+.progress{
+ height:6px;
+ background:#33415b;
+ margin:20px 0;
+}
+
+#bar{
+ height:6px;
+ background:#d8b978;
+ width:0;
+}
+
+.recommendations{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+ margin-top:25px;
+}
+
+.item{
+ background:#0c172b;
+ border:1px solid #596780;
+ overflow:hidden;
+}
+
+.item img{
+ width:100%;
+ height:230px;
+ object-fit:cover;
+}
+
+.item div{padding:15px}
+
+.item h3{
+ font:600 25px ‘Cormorant Garamond’;
+ color:#d8b978;
+}
+
+.item p{font-size:13px;color:#c2c9d3}
+
+.filters{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-top:20px;
+}
+
+.filters button{
+ padding:9px 15px;
+}
+
+.game{
+ max-width:850px;
+ margin:auto;
+ text-align:center;
+ background:#14213a;
+ border:1px solid #b99a61;
+ padding:35px;
+}
+
+.game h3{
+ font:600 30px ‘Cormorant Garamond’;
+}
+
+.game button{
+ margin:7px;
+}
+
+footer{
+ text-align:center;
+ padding:35px;
+ color:#aeb8c9;
+ background:#081326;
+ border-top:1px solid #b99a61;
+}
+
+@media(max-width:750px){
+ .hero{grid-template-columns:1fr}
+ .hero h1{font-size:55px}
+ .cards,.recommendations{grid-template-columns:1fr 1fr}
+ nav a{margin-left:7px;font-size:11px}
+}
+
+@media(max-width:480px){
+ .cards,.recommendations{grid-template-columns:1fr}
+ header{flex-wrap:wrap;gap:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class=“logo”>✦ ТЁМНАЯ БИБЛИОТЕКА</div>
+ <nav>
+  <a href=“#research”>Исследование</a>
+  <a href=“#quiz”>Тест</a>
+  <a href=“#game”>Игра</a>
+ </nav>
+</header>
+
+<div class=“hero”>
+ <div>
+  <p style=“color:#d8b978;letter-spacing:4px”>
+   ЛИТЕРАТУРНО-ПСИХОЛОГИЧЕСКОЕ ИССЛЕДОВАНИЕ
+  </p>
+
+  <h1>Кто твой <span>герой?</span></h1>
+
+  <p>
